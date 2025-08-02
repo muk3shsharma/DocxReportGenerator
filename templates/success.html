@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success - Training Report Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .success-container {
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+        .success-icon {
+            font-size: 4rem;
+            color: #10b981;
+            margin-bottom: 1rem;
+        }
+        .download-btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin: 1rem 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+            text-decoration: none;
+            color: white;
+        }
+        .back-btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #6b7280, #4b5563);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin: 1rem 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(107, 114, 128, 0.3);
+        }
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(107, 114, 128, 0.4);
+            text-decoration: none;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="{{ url_for('static', filename='images/d2o_logo.png') }}" alt="D2O Logo" class="logo">
+    </div>
+    
+    <div class="container">
+        <div class="success-container">
+            <div class="success-icon">✅</div>
+            <h2>Report Generated Successfully!</h2>
+            <p>Your training report has been generated and is ready for download.</p>
+            <p><strong>Filename:</strong> {{ filename }}</p>
+            
+            <div style="margin-top: 2rem;">
+                <a href="{{ download_url }}" class="download-btn">
+                    📄 Download Report
+                </a>
+                <a href="{{ url_for('index') }}" class="back-btn">
+                    ← Generate Another Report
+                </a>
+            </div>
+            
+            <div style="margin-top: 2rem; padding: 1rem; background: #f0f9ff; border-radius: 8px; border: 1px solid #bae6fd;">
+                <p style="margin: 0; color: #0369a1; font-size: 0.9rem;">
+                    <strong>Note:</strong> Your file will be automatically deleted after 1 hour for security purposes.
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

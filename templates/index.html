@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Report Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <img src="{{ url_for('static', filename='images/d2o_logo.png') }}" alt="D2O Logo" class="logo">
+    <div class="container">
+        <h2>Training Report Generator</h2>
+        <form action="/generate" method="post" enctype="multipart/form-data" id="multiStepForm">
+            <div class="step active" id="step1">
+                <h4>Cover Page Details</h4>
+                <div class="form-group">
+                    <label for="main_title">Main Title:</label>
+                    <input type="text" id="main_title" name="main_title" value="TRAINING PROGRAMME REPORT" required>
+                </div>
+                <div class="form-group">
+                    <label for="event_details_line1">Event Details:</label>
+                    <input type="text" id="event_details_line1" name="event_details_line1" value="ECBC Rules and Compliance Procedure" required>
+                </div>
+                <div class="form-group">
+                    <label for="event_date">Event Date:</label>
+                    <input type="date" id="event_date" name="event_date" value="2023-05-29" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">Address:</label>
+                    <input type="text" id="address" name="address" value="NITTTR, Chandigarh" required>
+                </div>
+
+                <h4>Acknowledgement Details</h4>
+                <div class="form-group">
+                    <label>RRECL People (Names & Designations):</label>
+                    <div id="rrecl-people-list" class="dynamic-person-list">
+                        </div>
+                </div>
+
+                <h4>Workshop Details</h4>
+                 <div class="form-group">
+                    <label for="workshop_type">Workshop Type:</label>
+                    <input type="text" id="workshop_type" name="workshop_type" value="One-Day Type-A Workshop">
+                </div>
+                <div class="form-group">
+                    <label for="organizer">Organized By:</label>
+                    <input type="text" id="organizer" name="organizer" required>
+                </div>
+                <div class="form-group">
+                    <label for="venue">Venue:</label>
+                    <input type="text" id="venue" name="venue" required>
+                </div>
+                <div class="form-group" style="display: flex; align-items: center; gap: 2em; max-width: 700px;">
+                    <div style="flex: 1;">
+                        <label for="date">Date:</label>
+                        <input type="date" id="date" name="date" required style="max-width: 220px;">
+                    </div>
+                    <div style="flex: 2;">
+                        <label for="time_from">Time (From - To):</label>
+                        <div style="display: flex; align-items: center; gap: 0.5em;">
+                            <input type="text" id="time_from" name="time_from" required pattern="^(0[1-9]|1[0-2]):[0-5][0-9] (AM|PM)$" placeholder="09:00 AM" style="width: 110px;">
+                            <span>to</span>
+                            <input type="text" id="time_to" name="time_to" required pattern="^(0[1-9]|1[0-2]):[0-5][0-9] (AM|PM)$" placeholder="05:00 PM" style="width: 110px;">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Guest Trainers/Experts (Names & Designations):</label>
+                    <div id="guest-trainers-list" class="dynamic-person-list">
+                        </div>
+                </div>
+                
+                <h4>Inaugural Session Details</h4>
+                <div class="form-group">
+                    <label for="cell_name">Cell Name for Welcome Address:</label>
+                    <input type="text" id="cell_name" name="cell_name">
+                </div>
+                <div class="form-group">
+                    <label>Chief Guests (Names & Designations):</label>
+                    <div id="chief-guests-list" class="dynamic-person-list">
+                        </div>
+                </div>
+                <div class="form-group">
+                    <label>Guidance Person's Name:</label>
+                    <div class="name-row">
+                        <select name="guidance_prefix">
+                            <option>Mr.</option>
+                            <option>Mrs.</option>
+                            <option>Ms.</option>
+                            <option>Dr.</option>
+                            <option>Prof.</option>
+                        </select>
+                        <input type="text" name="guidance_person" placeholder="Enter name">
+                    </div>
+                </div>
+                
+                <div class="step-navigation">
+                    <span></span> <button type="button" id="nextBtn" class="btn-nav">Next &rarr;</button>
+                </div>
+            </div>
+
+            <div class="step" id="step2">
+                <h4>Photo Gallery</h4>
+                <div id="gallery-grid">
+                    {% for i in range(1, 11) %}
+                    <div class="gallery-box">
+                        <label>Gallery Image {{i}}</label>
+                        <label for="gallery_image_{{i}}" class="image-upload-label">
+                            <span id="plus_{{i}}" class="plus-icon">+</span>
+                            <img id="preview_{{i}}" src="" alt="Image preview" class="preview-img">
+                        </label>
+                        <input type="file" id="gallery_image_{{i}}" name="gallery_image_{{i}}" accept="image/*" data-preview-id="{{i}}">
+                        <input type="text" name="gallery_caption_{{i}}" placeholder="Enter image caption" style="width:90%; margin-top:0.5em;">
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="step-navigation">
+                    <button type="button" id="prevBtn" class="btn-nav prev">&larr; Previous</button>
+                    <button type="submit" class="btn-nav">Generate Report</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

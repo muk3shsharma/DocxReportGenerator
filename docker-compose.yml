@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_DEBUG=true
+      - FLASK_ENV=development
+    volumes:
+      - ./static/uploads:/app/static/uploads
+      - ./output:/app/output
+      - ./word_template.docx:/app/word_template.docx
+    restart: unless-stopped
+
+  # Optional: Add nginx for production
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - web
+    restart: unless-stopped
+    profiles:
+      - production

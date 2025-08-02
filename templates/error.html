@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - Training Report Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .error-container {
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+        .error-icon {
+            font-size: 4rem;
+            color: #ef4444;
+            margin-bottom: 1rem;
+        }
+        .error-details {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+        .back-btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+            text-decoration: none;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="{{ url_for('static', filename='images/d2o_logo.png') }}" alt="D2O Logo" class="logo">
+    </div>
+    
+    <div class="container">
+        <div class="error-container">
+            <div class="error-icon">❌</div>
+            <h2>{{ error_title or "An Error Occurred" }}</h2>
+            
+            <div class="error-details">
+                <h4>Error Details:</h4>
+                <p>{{ error_message or "An unexpected error occurred. Please try again." }}</p>
+            </div>
+            
+            <div style="margin-top: 2rem;">
+                <a href="{{ url_for('index') }}" class="back-btn">
+                    ← Back to Form
+                </a>
+            </div>
+            
+            <div style="margin-top: 2rem; padding: 1rem; background: #fffbeb; border-radius: 8px; border: 1px solid #fed7aa;">
+                <p style="margin: 0; color: #92400e; font-size: 0.9rem;">
+                    <strong>Need Help?</strong> If this error persists, please contact the system administrator with the error details above.
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
